@@ -1,0 +1,3675 @@
+<!DOCTYPE html><html lang="tr"><head>
+<meta name="description" content="İzmir IT destek, network ve güvenlik çözümleri.">
+<meta property="og:type" content="website">
+
+<meta name="description" content="Arming Teknoloji ile kurumsal IT çözümleri, network, güvenlik ve altyapı hizmetleri. İzmir merkezli profesyonel teknik destek.">
+<meta property="og:title" content="Arming Teknoloji">
+<meta property="og:description" content="Kurumsal IT çözümleri ve teknik destek">
+<meta property="og:type" content="website">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><title>Arming Teknoloji | İzmir IT Destek ve Network Çözümleri</title>
+
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906334.png">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Arming Teknoloji">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#06090F;color:#fff}
+.container{width:90%;max-width:1200px;margin:auto}
+section{padding:100px 0}
+header{position:fixed;top:0;width:100%;background:rgba(10,15,25,0.9);backdrop-filter:blur(10px);z-index:1000}
+header .container{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.nav{display:flex;gap:25px;list-style:none}
+.nav a{color:#aaa;text-decoration:none}
+.nav a.active{color:#00E0FF}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:#0b0f17;padding:30px;border-radius:16px;text-align:center;cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 20px #00E0FF55}
+.overlay{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:.4s}
+.overlay.active{opacity:1;pointer-events:auto}
+.service-panel{position:fixed;top:0;right:-100%;width:520px;height:100%;background:#0b0f17;padding:30px;transition:.5s;overflow:auto;z-index:2000}
+.service-panel.active{right:0}
+.panel-text{white-space:pre-line;line-height:1.8;color:#ccc}
+/* ===== SERVICES AÇIK ARKA PLAN (KARTLARA DOKUNMAZ) ===== */
+#services{
+  background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+}
+#services h2{
+  color:#000;
+}
+/* ===== TEKLİF AL BUTONU IŞIK / NEON EFEKT ===== */
+.nav a[href="#telif"]{
+  position:relative;
+  color:#00E0FF;
+  font-weight:600;
+  animation:glow 2s infinite alternate;
+}
+.nav a[href="#telif"]::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg, transparent, #00E0FF, transparent);
+  animation:shine 2s infinite;
+}
+@keyframes glow{
+  from{
+    text-shadow:0 0 5px #00E0FF, 0 0 10px #00E0FF;
+  }
+  to{
+    text-shadow:0 0 15px #00E0FF, 0 0 25px #00E0FF;
+  }
+}
+@keyframes shine{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+/* ===== PROJELER SAYAÇ ===== */
+.counter-area{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  margin-top:60px;
+}
+.counter-box{
+  background:#0b0f17;
+  padding:30px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+.counter-box h3{
+  font-size:40px;
+  color:#00E0FF;
+}
+.counter-box p{
+  color:#aaa;
+  margin-top:10px;
+}
+.slider button:hover{
+  background:#00E0FF;
+  color:#000;
+  transform:scale(1.1);
+  box-shadow:0 0 20px #00E0FF;
+}
+.slider button i{
+  font-size:18px;
+}
+/* ===== YENİ MINIMAL OK TASARIMI ===== */
+.slider button{
+  background:rgba(0,0,0,0.4);
+  border:none;
+  color:#fff;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  font-size:28px;
+  transition:all .3s ease;
+}
+.slider button:hover{
+  background:#00E0FF;
+  color:#000;
+}
+/* ===== PANEL FORCE FIX ===== */
+.service-panel{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:520px;
+  height:100vh;
+  background:#0b0f17;
+  z-index:99999;
+  transition:all .5s ease;
+}
+.service-panel.active{
+  right:0 !important;
+}
+.overlay{
+  z-index:99998;
+}
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+/* FORCE CLICK FIX */
+.slider{pointer-events:auto;}
+.services .card{position:relative;z-index:20;cursor:pointer;}
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(5,10,20,0.75);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:all .4s ease;
+  z-index:99999;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-box{
+  background:linear-gradient(145deg,#0b0f17,#0a0d14);
+  padding:35px;
+  border-radius:20px;
+  width:90%;
+  max-width:520px;
+  text-align:center;
+  transform:translateY(40px) scale(.9);
+  opacity:0;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(0,224,255,0.08);
+  border:1px solid #00E0FF22;
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+.modal.active .modal-box{transform:translateY(0) scale(1);opacity:1;}
+.modal-media{
+  margin-bottom:15px;
+}
+.modal-media img{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #00E0FF;
+}
+/* NEDEN BİZ ARKA PLAN */
+#why{
+  background: linear-gradient(135deg, #0b1220 0%, #111a2e 100%);
+}
+/* CONTACT BACKGROUND MATCH SERVICES */
+#contact{
+  background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+  color:#000;
+}
+/* TEKLİF AL - AÇIK TON ARKA PLAN */
+#telif{
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+  color:#000;
+}
+#telif input,
+#telif textarea,
+#telif select{
+  color:#000;
+}
+/* TEKLİF BUTONU HOVER EFEKT */
+#telif button{
+  background:#00E0FF;
+  color:#000;
+  border:none;
+  padding:12px 24px;
+  border-radius:8px;
+  transition:all .3s ease;
+  cursor:pointer;
+}
+#telif button:hover{
+  background:#00c8e6;
+  box-shadow:0 0 15px #00E0FF, 0 0 30px #00E0FF55;
+  transform:translateY(-2px) scale(1.03);
+}
+/* REFERANSLAR RENK FIX */
+#references .card img{
+  opacity:1 !important;
+  filter:none !important;
+}
+#references .card{
+  opacity:1 !important;
+  filter:none !important;
+}
+/* REFERANSLAR TAM RENK (HOVER'SIZ) */
+#references img{
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+#references .card{
+  opacity: 1 !important;
+}
+#references img:hover{
+  filter: none !important;
+  opacity: 1 !important;
+}
+/* ===== GLOBAL IŞIK EFEKTİ ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, #00E0FF22, transparent 40%),
+    radial-gradient(circle at 80% 70%, #00E0FF11, transparent 40%);
+  pointer-events:none;
+  z-index:-1;
+}
+/* ===== SECTION AYRIMI ===== */
+section{
+  position:relative;
+}
+section::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, #00E0FF33, transparent);
+}
+/* ===== KART EFEKT ===== */
+.card{
+  border:1px solid #ffffff0a;
+  background:linear-gradient(145deg, #0b0f17, #0a0d14);
+  backdrop-filter:blur(6px);
+  transition:all .3s ease;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 0 25px #00E0FF22;
+  border:1px solid #00E0FF33;
+}
+/* ===== BAŞLIK PARLAMA ===== */
+h1, h2{
+  letter-spacing:1px;
+  text-shadow:0 0 10px #00E0FF22;
+}
+/* ===== BUTON EFEKT ===== */
+button{
+  position:relative;
+  overflow:hidden;
+}
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg, transparent, #00E0FF55, transparent);
+  transition:.6s;
+}
+button:hover::before{
+  left:100%;
+}
+/* ===== SCROLL ===== */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:#00E0FF;border-radius:10px;}
+::-webkit-scrollbar-track{background:#0b0f17;}
+/* ===== SLIDER PARALLAX ===== */
+.slider .slide{
+  transform:scale(1.05);
+  transition:transform 6s linear;
+}
+.slider .slide.active{
+  transform:scale(1);
+}
+/* PARTICLE CANVAS */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+/* MOUSE LIGHT */
+#mouse-light{
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle, rgba(0,224,255,0.15), transparent 70%);
+  pointer-events:none;
+  z-index:-1;
+  transform:translate(-50%,-50%);
+}
+/* GRID BACKGROUND */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(#00E0FF11 1px, transparent 1px),
+    linear-gradient(90deg, #00E0FF11 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:-3;
+}
+/* NAVBAR LIGHT LINE */
+header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, #00E0FF, transparent);
+  animation:lineMove 4s linear infinite;
+}
+@keyframes lineMove{
+  0%{background-position:-200px}
+  100%{background-position:200px}
+}
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .6s ease;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+/* HEADER LOGO SAFE */
+.header-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.header-logo img{
+  height:42px;
+  width:auto;
+  filter: drop-shadow(0 0 6px rgba(0,224,255,0.4));
+  transition: transform .3s ease;
+}
+.header-logo img:hover{
+  transform: scale(1.08);
+}
+.header-logo span{
+  color:#fff;
+  font-weight:600;
+  font-size:16px;
+}
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#06090F;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999999;
+}
+.loader-content{
+  text-align:center;
+}
+.loader-logo{
+  font-size:32px;
+  font-weight:700;
+  letter-spacing:4px;
+  color:#00E0FF;
+  margin-bottom:20px;
+  animation:fadeIn 1.2s ease;
+}
+.loader-bar{
+  width:200px;
+  height:3px;
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+.loader-bar::after{
+  content:"";
+  position:absolute;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:#00E0FF;
+  animation:loadBar 1.5s linear infinite;
+}
+@keyframes loadBar{
+  0%{left:-100%}
+  100%{left:100%}
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+/* ADVANCED LOADER EFFECT */
+.glitch{
+  position:relative;
+  color:#00E0FF;
+  font-weight:700;
+  letter-spacing:4px;
+  font-size:32px;
+  animation:glowText 1.5s ease-in-out infinite alternate;
+}
+.glitch::before,
+.glitch::after{
+  content:"ARMING TEKNOLOJI";
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  overflow:hidden;
+}
+.glitch::before{
+  color:#0ff;
+  animation:glitchTop 1s infinite linear alternate-reverse;
+}
+.glitch::after{
+  color:#00aaff;
+  animation:glitchBottom 1s infinite linear alternate-reverse;
+}
+@keyframes glitchTop{
+  0%{clip-path:inset(0 0 80% 0)}
+  50%{clip-path:inset(0 0 40% 0)}
+  100%{clip-path:inset(0 0 70% 0)}
+}
+@keyframes glitchBottom{
+  0%{clip-path:inset(80% 0 0 0)}
+  50%{clip-path:inset(40% 0 0 0)}
+  100%{clip-path:inset(60% 0 0 0)}
+}
+@keyframes glowText{
+  from{text-shadow:0 0 5px #00E0FF}
+  to{text-shadow:0 0 20px #00E0FF, 0 0 40px #00E0FF}
+}
+/* scanline */
+#loader::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,224,255,0.05) 3px
+  );
+  pointer-events:none;
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{
+  from{transform:translateY(-100%)}
+  to{transform:translateY(100%)}
+}
+/* EXPLODE CANVAS */
+#explode-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+/* TERMINAL EFFECT */
+#terminal{
+  position:absolute;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#00E0FF;
+  font-family:monospace;
+  font-size:14px;
+  opacity:0.8;
+}
+/* ===== RESPONSIVE FIX ===== */
+@media (max-width: 992px){
+  .services{grid-template-columns:repeat(2,1fr);}
+  .counter-area{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width: 768px){
+  header .container{
+    flex-direction:column;
+    gap:10px;
+  }
+  .nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+  }
+  .services{
+    grid-template-columns:1fr;
+  }
+  section{
+    padding:70px 0;
+  }
+  h1{
+    font-size:26px !important;
+    text-align:center;
+  }
+  .service-panel{
+    width:100%;
+  }
+  .counter-area{
+    grid-template-columns:1fr;
+  }
+  #contact div[style*="grid"]{
+    grid-template-columns:1fr !important;
+  }
+}
+@media (max-width: 480px){
+  .nav a{
+    font-size:14px;
+  }
+  .logo, .header-logo{
+    flex-direction:column;
+    gap:5px;
+  }
+  .logo img, .header-logo img{
+    height:24px;
+  }
+}
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+@media (max-width:768px){
+  .header-logo img{height:34px;}
+  .hamburger{display:block;}
+  .nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0b0f17;
+    flex-direction:column;
+    align-items:center;
+    max-height:0;
+    overflow:hidden;
+    transition:.3s;
+  }
+  .nav.open{
+    max-height:400px;
+    padding:15px 0;
+  }
+}
+/* SWIPE */
+.slider{touch-action:pan-y;}
+/* STICKY HEADER ANIMATION */
+header{
+  transition:all .3s ease;
+}
+header.scrolled{
+  background:#0b0f17;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+/* HAMBURGER ANIMATION */
+.hamburger{
+  transition:transform .3s;
+}
+.hamburger.active{
+  transform:rotate(90deg);
+}
+/* PAGE TRANSITION */
+body{
+  opacity:0;
+  transition:opacity .6s ease;
+}
+body.loaded{
+  opacity:1;
+}
+/* MOBILE MENU ANIMATION (ENHANCED) */
+@media (max-width:768px){
+  .header-logo img{height:34px;}
+  .nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0b0f17;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transform:translateY(-10px);
+    pointer-events:none;
+    transition:all .35s ease;
+  }
+  .nav.open{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+}
+/* HAMBURGER TO X */
+.hamburger{
+  width:30px;
+  height:22px;
+  position:relative;
+}
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:#fff;
+  left:0;
+  transition:.3s;
+}
+.hamburger span:nth-child(1){top:0;}
+.hamburger span:nth-child(2){top:9px;}
+.hamburger span:nth-child(3){top:18px;}
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+/* BACKDROP BLUR */
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  backdrop-filter:blur(6px);
+  background:rgba(0,0,0,0.3);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .15s linear;
+  z-index:90;
+}
+.menu-overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.services .card{position:relative;overflow:hidden;}
+.services .card::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,#00E0FF22,transparent);
+opacity:0;
+transition:.4s;
+}
+.services .card:hover::after{opacity:1;}
+.services .card:active{transform:scale(.97);}
+/* iOS FIX */
+body{
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+/* Safe area support */
+.container{
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+/* Better tap */
+button, .card, a{
+  -webkit-tap-highlight-color: transparent;
+}
+/* Fix hover issues on iOS */
+@media (hover:none){
+  .card:hover{
+    transform:none;
+    box-shadow:none;
+  }
+}
+/* Modal full height fix */
+.modal-box{
+  max-height:80vh;
+  overflow:auto;
+}
+/* Prevent zoom on inputs */
+input, textarea, select{
+  font-size:16px;
+}
+/* Smooth scrolling */
+html{
+  scroll-behavior:smooth;
+}
+/* CHROME FIXES */
+/* smoother rendering */
+/* fix blur performance */
+.modal{
+  will-change: opacity, backdrop-filter;
+}
+/* fix button rendering */
+button{
+  outline:none;
+}
+/* fix font rendering */
+*{
+  text-rendering:optimizeLegibility;
+}
+/* fix animation jitter */
+.modal-box{
+  will-change: transform, opacity;
+}
+/* scrollbar (Chrome nice look) */
+::-webkit-scrollbar{
+  width:10px;
+}
+::-webkit-scrollbar-thumb{
+  background:#00E0FF;
+  border-radius:10px;
+}
+#loader{transform:none !important;}
+
+.wa-wrapper{position:fixed;bottom:20px;right:20px;z-index:9999;}
+.wa-button{background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-decoration:none;animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0;}}
+.wa-tooltip{position:absolute;bottom:75px;right:0;background:#fff;color:#000;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,0.2);opacity:0;transform:translateY(10px);transition:.3s;white-space:nowrap;}
+.typing{border-right:2px solid #000;white-space:nowrap;overflow:hidden;}
+
+
+.map-wrapper{
+  position:relative;
+  margin-top:20px;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#0b0f17,#0a0d14);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,224,255,0.05);
+}
+.map-wrapper iframe{
+  width:100%;
+  height:260px;
+  border:0;
+  filter:grayscale(1) invert(0.9) contrast(1.1) brightness(0.9);
+  opacity:0.85;
+}
+.map-wrapper::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(10,15,25,0.4), rgba(10,15,25,0.7));
+  pointer-events:none;
+}
+.map-btn{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00E0FF;
+  color:#000;
+  padding:10px 18px;
+  border-radius:25px;
+  font-size:14px;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(0,224,255,0.3);
+  transition:.3s;
+}
+.map-btn:hover{
+  background:#00c8e6;
+  transform:translateX(-50%) scale(1.05);
+}
+
+
+.map-wrapper{
+  position:relative;
+  width:100%;
+  height:260px;
+  margin-top:20px;
+  border-radius:16px;
+  overflow:hidden;
+}
+.map-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.map-btn{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00E0FF;
+  color:#000;
+  padding:10px 18px;
+  border-radius:25px;
+  text-decoration:none;
+}
+
+
+.map-mini{
+  position:relative;
+  max-width:420px;
+  height:160px;
+  margin:20px auto;
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.map-mini iframe{width:100%;height:100%;border:0;pointer-events:none;}
+.map-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:14px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,0.4));
+  opacity:0;transition:.3s;
+}
+.map-mini:hover .map-overlay{opacity:1;}
+.map-pin{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-100%);
+  width:18px;height:18px;background:#00E0FF;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(0,224,255,0.7);
+  animation:pinPulse 1.8s infinite;
+}
+.map-pin::after{
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #00E0FF;
+}
+@keyframes pinPulse{
+  0%{box-shadow:0 0 0 0 rgba(0,224,255,0.7);}
+  70%{box-shadow:0 0 0 20px rgba(0,224,255,0);}
+  100%{box-shadow:0 0 0 0 rgba(0,224,255,0);}
+}
+.map-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99999;
+}
+.map-modal.active{opacity:1;pointer-events:auto;}
+.map-modal iframe{width:90%;height:80%;border-radius:16px;border:none;}
+
+
+.contact-flex{
+  display:flex;
+  align-items:flex-start;
+  gap:30px;
+  margin-top:20px;
+}
+.contact-info{
+  flex:1;
+}
+.map-mini{
+  width:320px !important;
+  height:180px !important;
+  flex-shrink:0;
+}
+@media(max-width:768px){
+  .contact-flex{flex-direction:column;}
+  .map-mini{width:100% !important;}
+}
+
+
+/* SLIDER FIX */
+.slider{
+  position:relative;
+  width:100%;
+  height:60vh;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.active{
+  opacity:1;
+  z-index:1;
+}
+
+
+/* WhatsApp CTA badge */
+a[href*="wa.me"]{
+  position:relative;
+}
+a[href*="wa.me"]::after{
+  content:"Teklif Al";
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  background:#00E0FF;
+  color:#000;
+  font-size:10px;
+  padding:4px 6px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+</style><link rel="manifest" href="manifest.json">
+<style>
+.wa-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  z-index:9999;
+}
+.wa-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+</style>
+
+
+<style>
+.wa-text { display: none !important; }
+</style>
+
+</head><body><!-- LOADER --><div id="loader"><canvas id="explode-canvas"></canvas><div class="loader-content"><div class="loader-logo"><span class='glitch'>ARMING TEKNOLOJI</span></div></div></div><header><div class="container"><div class="header-logo"><img loading="lazy" loading="lazy" src="https://via.placeholder.com/120x40?text=LOGO" alt="logo"><span>Arming Teknoloji</span></div><div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div><ul class="nav" id="navMenu"><li><a href="#" class="menu-link">Ana Sayfa</a></li><li><a href="#services" class="menu-link">Hizmetler</a></li><li><a href="#about" class="menu-link">Hakkımızda</a></li><li><a href="#why" class="menu-link">Neden Biz</a></li><li><a href="#references" class="menu-link">Referanslar</a></li><li><a href="#contact" class="menu-link">İletişim</a></li><li><a href="#projects" class="menu-link">Projelerimiz</a></li><li><a href="#telif" class="menu-link">Teklif Al</a></li></ul></div></header><section class="slider" style="margin-top:80px;height:60vh;position:relative;overflow:hidden"><div class="slide" style="background:url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789') center/cover;position:absolute;inset:0;opacity:1;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Altyapı Çözümleri</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Network ve Sistem</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1581090700227-1e8a6b7d9d0b') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Sunucu ve Depolama</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1555949963-aa79dcee981c') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Siber Güvenlik</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1581093588401-16ec2d6f1f4b') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">7/24 SOC & NOC</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Proje Yönetimi</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Lisanslama</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Bakım & Danışmanlık</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1581091012184-5c5c7b5b5c5c') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">B2B Tedarik</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d') center/cover;position:absolute;inset:0;opacity:0;transition: opacity 0.8s ease-in-out"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Video Gözetim</h1></div><!-- EXTRA SLIDES (EKLENDİ) --><div class="slide" style="background:url('https://images.unsplash.com/photo-1526378722484-cc5c510f9c9d') center/cover;position:absolute;inset:0;opacity:0;transition:1s"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Altyapı Çözümleri</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1518770660439-4636190af475') center/cover;position:absolute;inset:0;opacity:0;transition:1s"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Network ve Sistem</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f') center/cover;position:absolute;inset:0;opacity:0;transition:1s"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Sunucu ve Depolama</h1></div><div class="slide" style="background:url('https://images.unsplash.com/photo-1537432376769-00a7c0f3f3c7') center/cover;position:absolute;inset:0;opacity:0;transition:1s"><h1 style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:40px">Siber Güvenlik</h1></div>
+
+
+</section><section id="services"><div class="container"><h2>Hizmetler</h2><div class="services"><div class="card" data-type="altyapi">Altyapı Çözümleri</div><div class="card" data-type="network">Network ve Sistem</div><div class="card" data-type="server">Sunucu ve Depolama</div><div class="card" data-type="security">Siber Güvenlik</div><div class="card" data-type="soc">7/24 SOC & NOC</div><div class="card" data-type="project">Proje Yönetimi</div><div class="card" data-type="license">Lisanslama</div><div class="card" data-type="maintenance">Bakım & Danışmanlık</div><div class="card" data-type="b2b">B2B Tedarik</div><div class="card" data-type="cctv">Video Gözetim</div></div></div></section><section id="about"><div class="container"><h2>Hakkımızda</h2><p style="max-width:800px;margin:auto;text-align:center;color:#ccc;line-height:1.8">
+Arming Teknoloji olarak işletmelerin dijital dönüşüm süreçlerinde güvenilir çözüm ortağı olmayı hedefliyoruz.
+Modern IT altyapıları, siber güvenlik çözümleri ve sürdürülebilir sistem mimarileri ile kurumların
+teknolojik ihtiyaçlarını uçtan uca karşılıyoruz.
+Deneyimli mühendis kadromuz ve yenilikçi yaklaşımımız ile müşterilerimize sadece hizmet değil,
+uzun vadeli değer sunuyoruz.
+</p></div></section><section id="why"><div class="container"><h2>Neden Biz?</h2><div class="services"><div class="card"><h3>Uzman Kadro</h3><p>Alanında deneyimli mühendisler ile profesyonel çözümler sunarız.</p></div><div class="card"><h3>Hızlı Müdahale</h3><p>Sorunlarınıza hızlı aksiyon alır, kesintileri minimuma indiririz.</p></div><div class="card"><h3>Güvenilir Hizmet</h3><p>Kesintisiz ve güvenli sistemler ile iş sürekliliğinizi sağlarız.</p></div></div></div></section><section id="references"><div class="container"><h2>Referanslarımız</h2><div class="logo-slider"><div class="logo-track"><div class="ref-logo"><img loading="lazy" loading="lazy" src="https://via.placeholder.com/220x140"></div><div class="ref-logo"><img loading="lazy" loading="lazy" src="https://via.placeholder.com/220x140"></div><div class="ref-logo"><img loading="lazy" loading="lazy" src="https://via.placeholder.com/220x140"></div><div class="ref-logo"><img loading="lazy" loading="lazy" src="https://via.placeholder.com/220x140"></div><div class="ref-logo"><img loading="lazy" loading="lazy" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=300"></div><div class="ref-logo"><img loading="lazy" loading="lazy" src="https://via.placeholder.com/220x140"></div></div></div></div></section><style>
+.logo-slider{
+  overflow:hidden;
+  position:relative;
+  mask-image:linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+}
+.logo-track{
+  display:flex;
+  gap:50px;
+  width:max-content;
+  animation:scroll 25s linear infinite;
+}
+.logo-slider:hover .logo-track{
+  animation-play-state:paused;
+}
+.ref-logo{
+  min-width:220px;
+  height:140px;
+  border-radius:20px;
+  overflow:hidden;
+  background:#111;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.ref-logo:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(0,224,255,0.25);
+}
+.ref-logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(100%) brightness(0.8);
+  transition:all .4s ease;
+}
+.ref-logo:hover img{
+  filter:grayscale(0%) brightness(1);
+  transform:scale(1.08);
+}
+@keyframes scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.slider button:hover{
+  background:#00E0FF;
+  color:#000;
+  transform:scale(1.1);
+  box-shadow:0 0 20px #00E0FF;
+}
+.slider button i{
+  font-size:18px;
+}
+/* ===== YENİ MINIMAL OK TASARIMI ===== */
+.slider button{
+  background:rgba(0,0,0,0.4);
+  border:none;
+  color:#fff;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  font-size:28px;
+  transition:all .3s ease;
+}
+.slider button:hover{
+  background:#00E0FF;
+  color:#000;
+}
+/* ===== PANEL FORCE FIX ===== */
+.service-panel{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:520px;
+  height:100vh;
+  background:#0b0f17;
+  z-index:99999;
+  transition:all .5s ease;
+}
+.service-panel.active{
+  right:0 !important;
+}
+.overlay{
+  z-index:99998;
+}
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+/* FORCE CLICK FIX */
+.slider{pointer-events:auto;}
+.services .card{position:relative;z-index:20;cursor:pointer;}
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(5,10,20,0.75);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:all .4s ease;
+  z-index:99999;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-box{
+  background:linear-gradient(145deg,#0b0f17,#0a0d14);
+  padding:35px;
+  border-radius:20px;
+  width:90%;
+  max-width:520px;
+  text-align:center;
+  transform:translateY(40px) scale(.9);
+  opacity:0;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(0,224,255,0.08);
+  border:1px solid #00E0FF22;
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+.modal.active .modal-box{transform:translateY(0) scale(1);opacity:1;}
+.modal-media{
+  margin-bottom:15px;
+}
+.modal-media img{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #00E0FF;
+}
+/* NEDEN BİZ ARKA PLAN */
+#why{
+  background: linear-gradient(135deg, #0b1220 0%, #111a2e 100%);
+}
+/* CONTACT BACKGROUND MATCH SERVICES */
+#contact{
+  background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+  color:#000;
+}
+/* TEKLİF AL - AÇIK TON ARKA PLAN */
+#telif{
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+  color:#000;
+}
+#telif input,
+#telif textarea,
+#telif select{
+  color:#000;
+}
+/* TEKLİF BUTONU HOVER EFEKT */
+#telif button{
+  background:#00E0FF;
+  color:#000;
+  border:none;
+  padding:12px 24px;
+  border-radius:8px;
+  transition:all .3s ease;
+  cursor:pointer;
+}
+#telif button:hover{
+  background:#00c8e6;
+  box-shadow:0 0 15px #00E0FF, 0 0 30px #00E0FF55;
+  transform:translateY(-2px) scale(1.03);
+}
+/* REFERANSLAR RENK FIX */
+#references .card img{
+  opacity:1 !important;
+  filter:none !important;
+}
+#references .card{
+  opacity:1 !important;
+  filter:none !important;
+}
+/* REFERANSLAR TAM RENK (HOVER'SIZ) */
+#references img{
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+#references .card{
+  opacity: 1 !important;
+}
+#references img:hover{
+  filter: none !important;
+  opacity: 1 !important;
+}
+/* ===== GLOBAL IŞIK EFEKTİ ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, #00E0FF22, transparent 40%),
+    radial-gradient(circle at 80% 70%, #00E0FF11, transparent 40%);
+  pointer-events:none;
+  z-index:-1;
+}
+/* ===== SECTION AYRIMI ===== */
+section{
+  position:relative;
+}
+section::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, #00E0FF33, transparent);
+}
+/* ===== KART EFEKT ===== */
+.card{
+  border:1px solid #ffffff0a;
+  background:linear-gradient(145deg, #0b0f17, #0a0d14);
+  backdrop-filter:blur(6px);
+  transition:all .3s ease;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 0 25px #00E0FF22;
+  border:1px solid #00E0FF33;
+}
+/* ===== BAŞLIK PARLAMA ===== */
+h1, h2{
+  letter-spacing:1px;
+  text-shadow:0 0 10px #00E0FF22;
+}
+/* ===== BUTON EFEKT ===== */
+button{
+  position:relative;
+  overflow:hidden;
+}
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg, transparent, #00E0FF55, transparent);
+  transition:.6s;
+}
+button:hover::before{
+  left:100%;
+}
+/* ===== SCROLL ===== */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:#00E0FF;border-radius:10px;}
+::-webkit-scrollbar-track{background:#0b0f17;}
+/* ===== SLIDER PARALLAX ===== */
+.slider .slide{
+  transform:scale(1.05);
+  transition:transform 6s linear;
+}
+.slider .slide.active{
+  transform:scale(1);
+}
+/* PARTICLE CANVAS */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+/* MOUSE LIGHT */
+#mouse-light{
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle, rgba(0,224,255,0.15), transparent 70%);
+  pointer-events:none;
+  z-index:-1;
+  transform:translate(-50%,-50%);
+}
+/* GRID BACKGROUND */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(#00E0FF11 1px, transparent 1px),
+    linear-gradient(90deg, #00E0FF11 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:-3;
+}
+/* NAVBAR LIGHT LINE */
+header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, #00E0FF, transparent);
+  animation:lineMove 4s linear infinite;
+}
+@keyframes lineMove{
+  0%{background-position:-200px}
+  100%{background-position:200px}
+}
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .6s ease;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+/* HEADER LOGO SAFE */
+.header-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.header-logo img{
+  height:42px;
+  width:auto;
+  filter: drop-shadow(0 0 6px rgba(0,224,255,0.4));
+  transition: transform .3s ease;
+}
+.header-logo img:hover{
+  transform: scale(1.08);
+}
+.header-logo span{
+  color:#fff;
+  font-weight:600;
+  font-size:16px;
+}
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#06090F;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999999;
+}
+.loader-content{
+  text-align:center;
+}
+.loader-logo{
+  font-size:32px;
+  font-weight:700;
+  letter-spacing:4px;
+  color:#00E0FF;
+  margin-bottom:20px;
+  animation:fadeIn 1.2s ease;
+}
+.loader-bar{
+  width:200px;
+  height:3px;
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+.loader-bar::after{
+  content:"";
+  position:absolute;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:#00E0FF;
+  animation:loadBar 1.5s linear infinite;
+}
+@keyframes loadBar{
+  0%{left:-100%}
+  100%{left:100%}
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+/* ADVANCED LOADER EFFECT */
+.glitch{
+  position:relative;
+  color:#00E0FF;
+  font-weight:700;
+  letter-spacing:4px;
+  font-size:32px;
+  animation:glowText 1.5s ease-in-out infinite alternate;
+}
+.glitch::before,
+.glitch::after{
+  content:"ARMING TEKNOLOJI";
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  overflow:hidden;
+}
+.glitch::before{
+  color:#0ff;
+  animation:glitchTop 1s infinite linear alternate-reverse;
+}
+.glitch::after{
+  color:#00aaff;
+  animation:glitchBottom 1s infinite linear alternate-reverse;
+}
+@keyframes glitchTop{
+  0%{clip-path:inset(0 0 80% 0)}
+  50%{clip-path:inset(0 0 40% 0)}
+  100%{clip-path:inset(0 0 70% 0)}
+}
+@keyframes glitchBottom{
+  0%{clip-path:inset(80% 0 0 0)}
+  50%{clip-path:inset(40% 0 0 0)}
+  100%{clip-path:inset(60% 0 0 0)}
+}
+@keyframes glowText{
+  from{text-shadow:0 0 5px #00E0FF}
+  to{text-shadow:0 0 20px #00E0FF, 0 0 40px #00E0FF}
+}
+/* scanline */
+#loader::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,224,255,0.05) 3px
+  );
+  pointer-events:none;
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{
+  from{transform:translateY(-100%)}
+  to{transform:translateY(100%)}
+}
+/* EXPLODE CANVAS */
+#explode-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+/* TERMINAL EFFECT */
+#terminal{
+  position:absolute;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#00E0FF;
+  font-family:monospace;
+  font-size:14px;
+  opacity:0.8;
+}
+/* ===== RESPONSIVE FIX ===== */
+@media (max-width: 992px){
+  .services{grid-template-columns:repeat(2,1fr);}
+  .counter-area{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width: 768px){
+  header .container{
+    flex-direction:column;
+    gap:10px;
+  }
+  .nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+  }
+  .services{
+    grid-template-columns:1fr;
+  }
+  section{
+    padding:70px 0;
+  }
+  h1{
+    font-size:26px !important;
+    text-align:center;
+  }
+  .service-panel{
+    width:100%;
+  }
+  .counter-area{
+    grid-template-columns:1fr;
+  }
+  #contact div[style*="grid"]{
+    grid-template-columns:1fr !important;
+  }
+}
+@media (max-width: 480px){
+  .nav a{
+    font-size:14px;
+  }
+  .logo, .header-logo{
+    flex-direction:column;
+    gap:5px;
+  }
+  .logo img, .header-logo img{
+    height:24px;
+  }
+}
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+@media (max-width:768px){
+  .header-logo img{height:34px;}
+  .hamburger{display:block;}
+  .nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0b0f17;
+    flex-direction:column;
+    align-items:center;
+    max-height:0;
+    overflow:hidden;
+    transition:.3s;
+  }
+  .nav.open{
+    max-height:400px;
+    padding:15px 0;
+  }
+}
+/* SWIPE */
+.slider{touch-action:pan-y;}
+/* STICKY HEADER ANIMATION */
+header{
+  transition:all .3s ease;
+}
+header.scrolled{
+  background:#0b0f17;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+/* HAMBURGER ANIMATION */
+.hamburger{
+  transition:transform .3s;
+}
+.hamburger.active{
+  transform:rotate(90deg);
+}
+/* PAGE TRANSITION */
+body{
+  opacity:0;
+  transition:opacity .6s ease;
+}
+body.loaded{
+  opacity:1;
+}
+/* MOBILE MENU ANIMATION (ENHANCED) */
+@media (max-width:768px){
+  .header-logo img{height:34px;}
+  .nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0b0f17;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transform:translateY(-10px);
+    pointer-events:none;
+    transition:all .35s ease;
+  }
+  .nav.open{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+}
+/* HAMBURGER TO X */
+.hamburger{
+  width:30px;
+  height:22px;
+  position:relative;
+}
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:#fff;
+  left:0;
+  transition:.3s;
+}
+.hamburger span:nth-child(1){top:0;}
+.hamburger span:nth-child(2){top:9px;}
+.hamburger span:nth-child(3){top:18px;}
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+/* BACKDROP BLUR */
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  backdrop-filter:blur(6px);
+  background:rgba(0,0,0,0.3);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .15s linear;
+  z-index:90;
+}
+.menu-overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.services .card{position:relative;overflow:hidden;}
+.services .card::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,#00E0FF22,transparent);
+opacity:0;
+transition:.4s;
+}
+.services .card:hover::after{opacity:1;}
+.services .card:active{transform:scale(.97);}
+/* iOS FIX */
+body{
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+/* Safe area support */
+.container{
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+/* Better tap */
+button, .card, a{
+  -webkit-tap-highlight-color: transparent;
+}
+/* Fix hover issues on iOS */
+@media (hover:none){
+  .card:hover{
+    transform:none;
+    box-shadow:none;
+  }
+}
+/* Modal full height fix */
+.modal-box{
+  max-height:80vh;
+  overflow:auto;
+}
+/* Prevent zoom on inputs */
+input, textarea, select{
+  font-size:16px;
+}
+/* Smooth scrolling */
+html{
+  scroll-behavior:smooth;
+}
+/* CHROME FIXES */
+/* smoother rendering */
+/* fix blur performance */
+.modal{
+  will-change: opacity, backdrop-filter;
+}
+/* fix button rendering */
+button{
+  outline:none;
+}
+/* fix font rendering */
+*{
+  text-rendering:optimizeLegibility;
+}
+/* fix animation jitter */
+.modal-box{
+  will-change: transform, opacity;
+}
+/* scrollbar (Chrome nice look) */
+::-webkit-scrollbar{
+  width:10px;
+}
+::-webkit-scrollbar-thumb{
+  background:#00E0FF;
+  border-radius:10px;
+}
+#loader{transform:none !important;}
+
+.wa-wrapper{position:fixed;bottom:20px;right:20px;z-index:9999;}
+.wa-button{background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-decoration:none;animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0;}}
+.wa-tooltip{position:absolute;bottom:75px;right:0;background:#fff;color:#000;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,0.2);opacity:0;transform:translateY(10px);transition:.3s;white-space:nowrap;}
+.typing{border-right:2px solid #000;white-space:nowrap;overflow:hidden;}
+
+
+.map-wrapper{
+  position:relative;
+  margin-top:20px;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#0b0f17,#0a0d14);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,224,255,0.05);
+}
+.map-wrapper iframe{
+  width:100%;
+  height:260px;
+  border:0;
+  filter:grayscale(1) invert(0.9) contrast(1.1) brightness(0.9);
+  opacity:0.85;
+}
+.map-wrapper::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(10,15,25,0.4), rgba(10,15,25,0.7));
+  pointer-events:none;
+}
+.map-btn{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00E0FF;
+  color:#000;
+  padding:10px 18px;
+  border-radius:25px;
+  font-size:14px;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(0,224,255,0.3);
+  transition:.3s;
+}
+.map-btn:hover{
+  background:#00c8e6;
+  transform:translateX(-50%) scale(1.05);
+}
+
+
+.map-wrapper{
+  position:relative;
+  width:100%;
+  height:260px;
+  margin-top:20px;
+  border-radius:16px;
+  overflow:hidden;
+}
+.map-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.map-btn{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00E0FF;
+  color:#000;
+  padding:10px 18px;
+  border-radius:25px;
+  text-decoration:none;
+}
+
+
+.map-mini{
+  position:relative;
+  max-width:420px;
+  height:160px;
+  margin:20px auto;
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.map-mini iframe{width:100%;height:100%;border:0;pointer-events:none;}
+.map-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:14px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,0.4));
+  opacity:0;transition:.3s;
+}
+.map-mini:hover .map-overlay{opacity:1;}
+.map-pin{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-100%);
+  width:18px;height:18px;background:#00E0FF;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(0,224,255,0.7);
+  animation:pinPulse 1.8s infinite;
+}
+.map-pin::after{
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #00E0FF;
+}
+@keyframes pinPulse{
+  0%{box-shadow:0 0 0 0 rgba(0,224,255,0.7);}
+  70%{box-shadow:0 0 0 20px rgba(0,224,255,0);}
+  100%{box-shadow:0 0 0 0 rgba(0,224,255,0);}
+}
+.map-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99999;
+}
+.map-modal.active{opacity:1;pointer-events:auto;}
+.map-modal iframe{width:90%;height:80%;border-radius:16px;border:none;}
+
+
+.contact-flex{
+  display:flex;
+  align-items:flex-start;
+  gap:30px;
+  margin-top:20px;
+}
+.contact-info{
+  flex:1;
+}
+.map-mini{
+  width:320px !important;
+  height:180px !important;
+  flex-shrink:0;
+}
+@media(max-width:768px){
+  .contact-flex{flex-direction:column;}
+  .map-mini{width:100% !important;}
+}
+
+
+/* SLIDER FIX */
+.slider{
+  position:relative;
+  width:100%;
+  height:60vh;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.active{
+  opacity:1;
+  z-index:1;
+}
+
+
+/* WhatsApp CTA badge */
+a[href*="wa.me"]{
+  position:relative;
+}
+a[href*="wa.me"]::after{
+  content:"Teklif Al";
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  background:#00E0FF;
+  color:#000;
+  font-size:10px;
+  padding:4px 6px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+</style>
+
+<section id="contact"><div class="container"><h2>İletişim</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start"><form action="https://formspree.io/f/your-form-id" method="POST"><input name="name" placeholder="Adınız" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;margin-bottom:10px;width:100%"><input type="email" name="email" type="email" placeholder="Email" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;margin-bottom:10px;width:100%"><textarea name="message" placeholder="Mesajınız" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;width:100%;height:120px"></textarea><button style="margin-top:10px;padding:12px 20px;border:none;border-radius:25px;background:#00E0FF;color:#000;font-weight:600;cursor:pointer">Gönder</button><input type="hidden" name="_next" value="https://example.com/tesekkurler.html"></form>
+<div class="contact-flex">
+
+  <div class="contact-info">
+    <p><b>Adres:</b> Evka3 mah. Ankara cad. No:303 Bornova İzmir</p>
+    <p><b>Telefon:</b> <a href="tel:+905425799886">+90 542 579 98 86</a></p>
+    <p><b>Email:</b> <a href="mailto:heryernet@gmail.com">heryernet@gmail.com</a></p>
+  </div>
+
+  <div class="map-mini" onclick="openMap()">
+    <iframe src="https://www.google.com/maps?q=38.458861,27.245806&output=embed"></iframe>
+    
+    <div class="map-overlay">📍 Haritayı büyüt</div>
+  </div>
+
+</div>
+
+  <div class="map-overlay">📍 Haritayı büyüt</div>
+</div>
+</div></div></section><div class="service-panel" id="servicePanel"><h2 id="panelTitle"></h2></div><script defer>
+function closePanel(){
+ document.getElementById('servicePanel').classList.remove('active');
+ document.getElementById('overlay').classList.remove('active');
+}
+// ===== TEKLİF FORMU ENTEGRASYON (MAIL + WHATSAPP) =====
+const images = {
+  altyapi:"https://img.icons8.com/fluency/96/server.png",
+  network:"https://img.icons8.com/fluency/96/network.png",
+  server:"https://img.icons8.com/fluency/96/database.png",
+  security:"https://img.icons8.com/fluency/96/lock.png",
+  soc:"https://img.icons8.com/fluency/96/security-checked.png",
+  project:"https://img.icons8.com/fluency/96/project.png",
+  license:"https://img.icons8.com/fluency/96/document.png",
+  maintenance:"https://img.icons8.com/fluency/96/maintenance.png",
+  b2b:"https://img.icons8.com/fluency/96/business.png",
+  cctv:"https://img.icons8.com/fluency/96/video-call.png"
+};
+ 
+// ===== WHATSAPP BUTON MESAJ ENTEGRASYONU =====
+
+ document.addEventListener("DOMContentLoaded", function(){
+  const waBtn = document.querySelector('a[href*="wa.me"]');
+  const form = document.querySelector('#telif form');
+  if(!waBtn) return;
+  waBtn.addEventListener("click", function(e){
+    let message = "Merhaba, teklif almak istiyorum.";
+    if(form){
+      const inputs = form.querySelectorAll("input, textarea, select");
+      let data = {};
+      inputs.forEach(i=>{
+        if(i.value){
+          data[i.placeholder || "Seçim"] = i.value;
+        }
+      });
+      if(Object.keys(data).length){
+        message = "Yeni Teklif Talebi:%0A";
+        for (let key in data){
+          message += key + ": " + data[key] + "%0A";
+        }
+      }
+    }
+    const phone = "905425799886";
+    waBtn.href = "https://wa.me/" + phone + "?text=" + message;
+  });
+});
+window.showServiceDetail = function(type){
+ const title=document.getElementById('panelTitle');
+ const content=document.getElementById('panelContent');
+ let text="Hizmet detayları yakında eklenecek.";
+ content.innerText=text;
+ document.getElementById('servicePanel').classList.add('active');
+ document.getElementById('overlay').classList.add('active');
+}
+</script><section id="projects"><div class="container"><h2>Projelerimiz</h2><div class="counter-area"><div class="counter-box"><h3 data-target="120">0</h3><p>Tamamlanan Proje</p></div><div class="counter-box"><h3 data-target="85">0</h3><p>Aktif Müşteri</p></div><div class="counter-box"><h3 data-target="250">0</h3><p>Kurulan Sistem</p></div><div class="counter-box"><h3 data-target="15">0</h3><p>Yıllık Deneyim</p></div></div></div></div></section><section id="telif"><div class="container"><h2>Teklif Al</h2><p style="max-width:800px;margin:auto;text-align:center;color:#ccc;line-height:1.8">
+Projeleriniz için yazılım, tasarım ve dijital içeriklerin telif haklarını güvenli şekilde
+edinmenizi sağlıyoruz. Kurumsal çözümlerimiz ile lisanslı ve yasal kullanım garantisi sunuyoruz.
+</p><div style="max-width:600px;margin:40px auto 0 auto"><form><input name="name" placeholder="Adınız" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;margin-bottom:10px;width:100%"><select name="service" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;margin-bottom:10px;width:100%"><option value="">Hizmet Seçiniz</option><option>Altyapı Çözümleri</option><option>Network ve Sistem</option><option>Sunucu ve Depolama</option><option>Siber Güvenlik</option><option>7/24 SOC & NOC</option><option>Proje Yönetimi</option><option>Lisanslama</option><option>Bakım & Danışmanlık</option><option>B2B Tedarik</option><option>Video Gözetim</option></select><input type="email" name="email" type="email" placeholder="Email" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;margin-bottom:10px;width:100%"><input name="phone" placeholder="Telefon" style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;margin-bottom:10px;width:100%"><textarea name="message" placeholder="Talebiniz" required style="padding:15px;border-radius:10px;border:none;background:#0f1624;color:#fff;width:100%;height:120px"></textarea><button style="margin-top:10px;padding:12px 20px;border:none;border-radius:25px;background:#00E0FF;color:#000;font-weight:600;cursor:pointer;width:100%">Teklif Al</button></form></div></div></section><!-- ===== WHATSAPP FLOAT BUTTON (EKLENDİ) ===== --><div class="wa-wrapper">
+  <div class="wa-tooltip" id="waTooltip">
+    <span id="waText">Merhaba 👋 nasıl yardımcı olabiliriz?</span>
+  </div>
+
+  <a href="https://wa.me/905425799886" target="_blank" class="wa-button">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div><script defer>
+// ===== AKTİF MENÜ TAKİBİ (GÜÇLENDİRİLDİ) =====
+const images = {
+  altyapi:"https://img.icons8.com/fluency/96/server.png",
+  network:"https://img.icons8.com/fluency/96/network.png",
+  server:"https://img.icons8.com/fluency/96/database.png",
+  security:"https://img.icons8.com/fluency/96/lock.png",
+  soc:"https://img.icons8.com/fluency/96/security-checked.png",
+  project:"https://img.icons8.com/fluency/96/project.png",
+  license:"https://img.icons8.com/fluency/96/document.png",
+  maintenance:"https://img.icons8.com/fluency/96/maintenance.png",
+  b2b:"https://img.icons8.com/fluency/96/business.png",
+  cctv:"https://img.icons8.com/fluency/96/video-call.png"
+};
+ document.addEventListener("DOMContentLoaded", function(){
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav a");
+  function setActive(){
+    let scrollY = window.pageYOffset;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 150;
+      const sectionHeight = section.offsetHeight;
+      const sectionId = section.getAttribute("id");
+      if(scrollY >= sectionTop && scrollY < sectionTop + sectionHeight){
+        navLinks.forEach(link => {
+          link.classList.remove("active");
+          if(link.getAttribute("href") === "#" + sectionId){
+            link.classList.add("active");
+          }
+        });
+      }
+    });
+  }
+  window.addEventListener("scroll", setActive);
+  setActive();
+});
+</script><script defer>
+// ===== SAYAÇ ANİMASYON =====
+const counters = document.querySelectorAll(".counter-box h3");
+const runCounter = () => {
+  counters.forEach(counter => {
+    const target = +counter.getAttribute("data-target");
+    let count = 0;
+    const speed = target / 100;
+    const update = () => {
+      count += speed;
+      if(count < target){
+        counter.innerText = Math.floor(count);
+        requestAnimationFrame(update);
+      } else {
+        counter.innerText = target;
+      }
+    };
+    update();
+  });
+};
+let triggered = false;
+window.addEventListener("scroll", () => {
+  const section = document.querySelector("#projects");
+  if(!section) return;
+  const top = section.getBoundingClientRect().top;
+  if(top < window.innerHeight && !triggered){
+    runCounter();
+    triggered = true;
+  }
+});
+</script><script defer>
+// ===== HİZMET PANELİ FORCE FIX =====
+const images = {
+  altyapi:"https://img.icons8.com/fluency/96/server.png",
+  network:"https://img.icons8.com/fluency/96/network.png",
+  server:"https://img.icons8.com/fluency/96/database.png",
+  security:"https://img.icons8.com/fluency/96/lock.png",
+  soc:"https://img.icons8.com/fluency/96/security-checked.png",
+  project:"https://img.icons8.com/fluency/96/project.png",
+  license:"https://img.icons8.com/fluency/96/document.png",
+  maintenance:"https://img.icons8.com/fluency/96/maintenance.png",
+  b2b:"https://img.icons8.com/fluency/96/business.png",
+  cctv:"https://img.icons8.com/fluency/96/video-call.png"
+};
+ document.addEventListener("DOMContentLoaded", function(){
+  document.querySelectorAll(".services .card").forEach(card => {
+    card.addEventListener("click", function(){
+      const match = this.getAttribute("onclick")?.match(/'(.*?)'/);
+      const type = match ? match[1] : null;
+      if(typeof window.showServiceDetail === "function" && type){
+        window.showServiceDetail(type);
+      } else {
+        console.error("showServiceDetail bulunamadı veya type yok");
+      }
+    });
+  });
+});
+</script><script defer><script defer><!-- ===== MODAL ===== --><div id="serviceModal" class="modal"><div class="modal-box"><span class="close">&times;</span><div class="modal-media"><img loading="lazy" loading="lazy" id="modalImage" src="" alt=""></div><h2 id="modalTitle">Hizmet</h2><p id="modalContent"></p></div></div><script defer>
+// ===== TEMİZ MODAL SİSTEM =====
+const data = {
+  altyapi: "İşletmenizin altyapısını planlıyor ve kuruyoruz.",
+  network: "Güçlü ve kesintisiz ağ çözümleri sağlıyoruz.",
+  server: "Sunucu ve depolama sistemleri kuruyoruz.",
+  security: "Siber güvenlik ile verilerinizi koruyoruz.",
+  soc: "7/24 izleme ve müdahale hizmeti sunuyoruz.",
+  project: "Projelerinizi profesyonel yönetiyoruz.",
+  license: "Yazılım lisans süreçlerinizi optimize ediyoruz.",
+  maintenance: "Bakım ve danışmanlık sağlıyoruz.",
+  b2b: "Kurumsal tedarik çözümleri sunuyoruz.",
+  cctv: "Güvenlik kamera sistemleri kuruyoruz."
+};
+const images = {
+  altyapi:"https://img.icons8.com/fluency/96/server.png",
+  network:"https://img.icons8.com/fluency/96/network.png",
+  server:"https://img.icons8.com/fluency/96/database.png",
+  security:"https://img.icons8.com/fluency/96/lock.png",
+  soc:"https://img.icons8.com/fluency/96/security-checked.png",
+  project:"https://img.icons8.com/fluency/96/project.png",
+  license:"https://img.icons8.com/fluency/96/document.png",
+  maintenance:"https://img.icons8.com/fluency/96/maintenance.png",
+  b2b:"https://img.icons8.com/fluency/96/business.png",
+  cctv:"https://img.icons8.com/fluency/96/video-call.png"
+};
+ document.addEventListener("DOMContentLoaded", function(){
+  const modal = document.getElementById("serviceModal");
+  const title = document.getElementById("modalTitle");
+  const content = document.getElementById("modalContent");
+  const close = document.querySelector(".modal .close");
+  const types = [
+    "altyapi","network","server","security",
+    "soc","project","license","maintenance","b2b","cctv"
+  ];
+  document.querySelectorAll(".services .card").forEach(card => {
+  card.addEventListener("click", () => {
+    const type = card.getAttribute("data-type");
+    title.innerText = card.innerText;
+    content.innerText = data[type];
+    document.getElementById('modalImage').src = images[type];
+    modal.classList.add("active");
+setTimeout(()=>{
+  modal.querySelector(".modal-box").style.transform = "translateY(0) scale(1)";
+},50);
+  });
+});
+  });
+  close.onclick = ()=> modal.classList.remove("active");
+  modal.onclick = (e)=>{
+    if(e.target === modal){
+      modal.classList.remove("active");
+    }
+  };
+});
+</script><!-- ===== MODAL FINAL ===== --><div id="serviceModal" class="modal"><div class="modal-box"><span class="close">&times;</span><div class="modal-media"><img loading="lazy" loading="lazy" id="modalImage" src="" alt=""></div><h2 id="modalTitle">Hizmet</h2><p id="modalContent"></p></div></div><style>
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(5,10,20,0.75);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:all .4s ease;
+  z-index:99999;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-box{
+  background:linear-gradient(145deg,#0b0f17,#0a0d14);
+  padding:35px;
+  border-radius:20px;
+  width:90%;
+  max-width:520px;
+  text-align:center;
+  transform:translateY(40px) scale(.9);
+  opacity:0;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(0,224,255,0.08);
+  border:1px solid #00E0FF22;
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+.modal.active .modal-box{transform:translateY(0) scale(1);opacity:1;}
+.modal-media img{width:80px;height:80px;border-radius:50%;border:2px solid #00E0FF;margin-bottom:15px;}
+.modal-box h2{color:#00E0FF;}
+.modal-box p{color:#ccc;margin-top:10px;}
+.close{position:absolute;top:20px;right:25px;font-size:28px;cursor:pointer;color:#fff;}
+/* NEDEN BİZ ARKA PLAN */
+#why{
+  background: linear-gradient(135deg, #0b1220 0%, #111a2e 100%);
+}
+/* CONTACT BACKGROUND MATCH SERVICES */
+#contact{
+  background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+  color:#000;
+}
+/* TEKLİF AL - AÇIK TON ARKA PLAN */
+#telif{
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
+  color:#000;
+}
+#telif input,
+#telif textarea,
+#telif select{
+  color:#000;
+}
+/* TEKLİF BUTONU HOVER EFEKT */
+#telif button{
+  background:#00E0FF;
+  color:#000;
+  border:none;
+  padding:12px 24px;
+  border-radius:8px;
+  transition:all .3s ease;
+  cursor:pointer;
+}
+#telif button:hover{
+  background:#00c8e6;
+  box-shadow:0 0 15px #00E0FF, 0 0 30px #00E0FF55;
+  transform:translateY(-2px) scale(1.03);
+}
+/* REFERANSLAR RENK FIX */
+#references .card img{
+  opacity:1 !important;
+  filter:none !important;
+}
+#references .card{
+  opacity:1 !important;
+  filter:none !important;
+}
+/* REFERANSLAR TAM RENK (HOVER'SIZ) */
+#references img{
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+#references .card{
+  opacity: 1 !important;
+}
+#references img:hover{
+  filter: none !important;
+  opacity: 1 !important;
+}
+/* ===== GLOBAL IŞIK EFEKTİ ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, #00E0FF22, transparent 40%),
+    radial-gradient(circle at 80% 70%, #00E0FF11, transparent 40%);
+  pointer-events:none;
+  z-index:-1;
+}
+/* ===== SECTION AYRIMI ===== */
+section{
+  position:relative;
+}
+section::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, #00E0FF33, transparent);
+}
+/* ===== KART EFEKT ===== */
+.card{
+  border:1px solid #ffffff0a;
+  background:linear-gradient(145deg, #0b0f17, #0a0d14);
+  backdrop-filter:blur(6px);
+  transition:all .3s ease;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 0 25px #00E0FF22;
+  border:1px solid #00E0FF33;
+}
+/* ===== BAŞLIK PARLAMA ===== */
+h1, h2{
+  letter-spacing:1px;
+  text-shadow:0 0 10px #00E0FF22;
+}
+/* ===== BUTON EFEKT ===== */
+button{
+  position:relative;
+  overflow:hidden;
+}
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg, transparent, #00E0FF55, transparent);
+  transition:.6s;
+}
+button:hover::before{
+  left:100%;
+}
+/* ===== SCROLL ===== */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:#00E0FF;border-radius:10px;}
+::-webkit-scrollbar-track{background:#0b0f17;}
+/* ===== SLIDER PARALLAX ===== */
+.slider .slide{
+  transform:scale(1.05);
+  transition:transform 6s linear;
+}
+.slider .slide.active{
+  transform:scale(1);
+}
+/* PARTICLE CANVAS */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+/* MOUSE LIGHT */
+#mouse-light{
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle, rgba(0,224,255,0.15), transparent 70%);
+  pointer-events:none;
+  z-index:-1;
+  transform:translate(-50%,-50%);
+}
+/* GRID BACKGROUND */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(#00E0FF11 1px, transparent 1px),
+    linear-gradient(90deg, #00E0FF11 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:-3;
+}
+/* NAVBAR LIGHT LINE */
+header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, #00E0FF, transparent);
+  animation:lineMove 4s linear infinite;
+}
+@keyframes lineMove{
+  0%{background-position:-200px}
+  100%{background-position:200px}
+}
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .6s ease;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+/* HEADER LOGO SAFE */
+.header-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.header-logo img{
+  height:42px;
+  width:auto;
+  filter: drop-shadow(0 0 6px rgba(0,224,255,0.4));
+  transition: transform .3s ease;
+}
+.header-logo img:hover{
+  transform: scale(1.08);
+}
+.header-logo span{
+  color:#fff;
+  font-weight:600;
+  font-size:16px;
+}
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#06090F;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999999;
+}
+.loader-content{
+  text-align:center;
+}
+.loader-logo{
+  font-size:32px;
+  font-weight:700;
+  letter-spacing:4px;
+  color:#00E0FF;
+  margin-bottom:20px;
+  animation:fadeIn 1.2s ease;
+}
+.loader-bar{
+  width:200px;
+  height:3px;
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+.loader-bar::after{
+  content:"";
+  position:absolute;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:#00E0FF;
+  animation:loadBar 1.5s linear infinite;
+}
+@keyframes loadBar{
+  0%{left:-100%}
+  100%{left:100%}
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+/* ADVANCED LOADER EFFECT */
+.glitch{
+  position:relative;
+  color:#00E0FF;
+  font-weight:700;
+  letter-spacing:4px;
+  font-size:32px;
+  animation:glowText 1.5s ease-in-out infinite alternate;
+}
+.glitch::before,
+.glitch::after{
+  content:"ARMING TEKNOLOJI";
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  overflow:hidden;
+}
+.glitch::before{
+  color:#0ff;
+  animation:glitchTop 1s infinite linear alternate-reverse;
+}
+.glitch::after{
+  color:#00aaff;
+  animation:glitchBottom 1s infinite linear alternate-reverse;
+}
+@keyframes glitchTop{
+  0%{clip-path:inset(0 0 80% 0)}
+  50%{clip-path:inset(0 0 40% 0)}
+  100%{clip-path:inset(0 0 70% 0)}
+}
+@keyframes glitchBottom{
+  0%{clip-path:inset(80% 0 0 0)}
+  50%{clip-path:inset(40% 0 0 0)}
+  100%{clip-path:inset(60% 0 0 0)}
+}
+@keyframes glowText{
+  from{text-shadow:0 0 5px #00E0FF}
+  to{text-shadow:0 0 20px #00E0FF, 0 0 40px #00E0FF}
+}
+/* scanline */
+#loader::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,224,255,0.05) 3px
+  );
+  pointer-events:none;
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{
+  from{transform:translateY(-100%)}
+  to{transform:translateY(100%)}
+}
+/* EXPLODE CANVAS */
+#explode-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+/* TERMINAL EFFECT */
+#terminal{
+  position:absolute;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#00E0FF;
+  font-family:monospace;
+  font-size:14px;
+  opacity:0.8;
+}
+/* ===== RESPONSIVE FIX ===== */
+@media (max-width: 992px){
+  .services{grid-template-columns:repeat(2,1fr);}
+  .counter-area{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width: 768px){
+  header .container{
+    flex-direction:column;
+    gap:10px;
+  }
+  .nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+  }
+  .services{
+    grid-template-columns:1fr;
+  }
+  section{
+    padding:70px 0;
+  }
+  h1{
+    font-size:26px !important;
+    text-align:center;
+  }
+  .service-panel{
+    width:100%;
+  }
+  .counter-area{
+    grid-template-columns:1fr;
+  }
+  #contact div[style*="grid"]{
+    grid-template-columns:1fr !important;
+  }
+}
+@media (max-width: 480px){
+  .nav a{
+    font-size:14px;
+  }
+  .logo, .header-logo{
+    flex-direction:column;
+    gap:5px;
+  }
+  .logo img, .header-logo img{
+    height:24px;
+  }
+}
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+@media (max-width:768px){
+  .header-logo img{height:34px;}
+  .hamburger{display:block;}
+  .nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0b0f17;
+    flex-direction:column;
+    align-items:center;
+    max-height:0;
+    overflow:hidden;
+    transition:.3s;
+  }
+  .nav.open{
+    max-height:400px;
+    padding:15px 0;
+  }
+}
+/* SWIPE */
+.slider{touch-action:pan-y;}
+/* STICKY HEADER ANIMATION */
+header{
+  transition:all .3s ease;
+}
+header.scrolled{
+  background:#0b0f17;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+/* HAMBURGER ANIMATION */
+.hamburger{
+  transition:transform .3s;
+}
+.hamburger.active{
+  transform:rotate(90deg);
+}
+/* PAGE TRANSITION */
+body{
+  opacity:0;
+  transition:opacity .6s ease;
+}
+body.loaded{
+  opacity:1;
+}
+/* MOBILE MENU ANIMATION (ENHANCED) */
+@media (max-width:768px){
+  .header-logo img{height:34px;}
+  .nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#0b0f17;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transform:translateY(-10px);
+    pointer-events:none;
+    transition:all .35s ease;
+  }
+  .nav.open{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+}
+/* HAMBURGER TO X */
+.hamburger{
+  width:30px;
+  height:22px;
+  position:relative;
+}
+.hamburger span{
+  position:absolute;
+  width:100%;
+  height:3px;
+  background:#fff;
+  left:0;
+  transition:.3s;
+}
+.hamburger span:nth-child(1){top:0;}
+.hamburger span:nth-child(2){top:9px;}
+.hamburger span:nth-child(3){top:18px;}
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:9px;
+}
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:9px;
+}
+/* BACKDROP BLUR */
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  backdrop-filter:blur(6px);
+  background:rgba(0,0,0,0.3);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .15s linear;
+  z-index:90;
+}
+.menu-overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.services .card{position:relative;overflow:hidden;}
+.services .card::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,#00E0FF22,transparent);
+opacity:0;
+transition:.4s;
+}
+.services .card:hover::after{opacity:1;}
+.services .card:active{transform:scale(.97);}
+/* iOS FIX */
+body{
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+/* Safe area support */
+.container{
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+/* Better tap */
+button, .card, a{
+  -webkit-tap-highlight-color: transparent;
+}
+/* Fix hover issues on iOS */
+@media (hover:none){
+  .card:hover{
+    transform:none;
+    box-shadow:none;
+  }
+}
+/* Modal full height fix */
+.modal-box{
+  max-height:80vh;
+  overflow:auto;
+}
+/* Prevent zoom on inputs */
+input, textarea, select{
+  font-size:16px;
+}
+/* Smooth scrolling */
+html{
+  scroll-behavior:smooth;
+}
+/* CHROME FIXES */
+/* smoother rendering */
+/* fix blur performance */
+.modal{
+  will-change: opacity, backdrop-filter;
+}
+/* fix button rendering */
+button{
+  outline:none;
+}
+/* fix font rendering */
+*{
+  text-rendering:optimizeLegibility;
+}
+/* fix animation jitter */
+.modal-box{
+  will-change: transform, opacity;
+}
+/* scrollbar (Chrome nice look) */
+::-webkit-scrollbar{
+  width:10px;
+}
+::-webkit-scrollbar-thumb{
+  background:#00E0FF;
+  border-radius:10px;
+}
+#loader{transform:none !important;}
+
+.wa-wrapper{position:fixed;bottom:20px;right:20px;z-index:9999;}
+.wa-button{background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-decoration:none;animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0;}}
+.wa-tooltip{position:absolute;bottom:75px;right:0;background:#fff;color:#000;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,0.2);opacity:0;transform:translateY(10px);transition:.3s;white-space:nowrap;}
+.typing{border-right:2px solid #000;white-space:nowrap;overflow:hidden;}
+
+
+.map-wrapper{
+  position:relative;
+  margin-top:20px;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#0b0f17,#0a0d14);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,224,255,0.05);
+}
+.map-wrapper iframe{
+  width:100%;
+  height:260px;
+  border:0;
+  filter:grayscale(1) invert(0.9) contrast(1.1) brightness(0.9);
+  opacity:0.85;
+}
+.map-wrapper::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(10,15,25,0.4), rgba(10,15,25,0.7));
+  pointer-events:none;
+}
+.map-btn{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00E0FF;
+  color:#000;
+  padding:10px 18px;
+  border-radius:25px;
+  font-size:14px;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(0,224,255,0.3);
+  transition:.3s;
+}
+.map-btn:hover{
+  background:#00c8e6;
+  transform:translateX(-50%) scale(1.05);
+}
+
+
+.map-wrapper{
+  position:relative;
+  width:100%;
+  height:260px;
+  margin-top:20px;
+  border-radius:16px;
+  overflow:hidden;
+}
+.map-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.map-btn{
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#00E0FF;
+  color:#000;
+  padding:10px 18px;
+  border-radius:25px;
+  text-decoration:none;
+}
+
+
+.map-mini{
+  position:relative;
+  max-width:420px;
+  height:160px;
+  margin:20px auto;
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.map-mini iframe{width:100%;height:100%;border:0;pointer-events:none;}
+.map-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:14px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,0.4));
+  opacity:0;transition:.3s;
+}
+.map-mini:hover .map-overlay{opacity:1;}
+.map-pin{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-100%);
+  width:18px;height:18px;background:#00E0FF;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(0,224,255,0.7);
+  animation:pinPulse 1.8s infinite;
+}
+.map-pin::after{
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #00E0FF;
+}
+@keyframes pinPulse{
+  0%{box-shadow:0 0 0 0 rgba(0,224,255,0.7);}
+  70%{box-shadow:0 0 0 20px rgba(0,224,255,0);}
+  100%{box-shadow:0 0 0 0 rgba(0,224,255,0);}
+}
+.map-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99999;
+}
+.map-modal.active{opacity:1;pointer-events:auto;}
+.map-modal iframe{width:90%;height:80%;border-radius:16px;border:none;}
+
+
+.contact-flex{
+  display:flex;
+  align-items:flex-start;
+  gap:30px;
+  margin-top:20px;
+}
+.contact-info{
+  flex:1;
+}
+.map-mini{
+  width:320px !important;
+  height:180px !important;
+  flex-shrink:0;
+}
+@media(max-width:768px){
+  .contact-flex{flex-direction:column;}
+  .map-mini{width:100% !important;}
+}
+
+
+/* SLIDER FIX */
+.slider{
+  position:relative;
+  width:100%;
+  height:60vh;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.active{
+  opacity:1;
+  z-index:1;
+}
+
+
+/* WhatsApp CTA badge */
+a[href*="wa.me"]{
+  position:relative;
+}
+a[href*="wa.me"]::after{
+  content:"Teklif Al";
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  background:#00E0FF;
+  color:#000;
+  font-size:10px;
+  padding:4px 6px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+</style><script defer>
+window.addEventListener("load", function(){
+  const cards = document.querySelectorAll(".card");
+  const types = [
+    "altyapi","network","server","security",
+    "soc","project","license","maintenance","b2b","cctv"
+  ];
+  const data = {
+    altyapi:"İşletmenizin bilişim altyapısını uçtan uca planlıyor,kuruyoruz.CAT6/CAT7 bakır altyapıdan fiber optik çözümlere kadar tüm ağ sistemlerinizi yüksek performans ve kesintisiz çalışma prensibiyle hayata geçiriyoruz",
+    network:"İşletmenizin ağ altyapısını profesyonel cihazlar ve doğru mimari ile kuruyoruz. Router, switch ve güvenlik sistemleri ile kesintisiz, hızlı ve güvenli bir network altyapısı sağlıyoruz. Sistem odası kurulumları ile tüm bilişim altyapınızı merkezi, düzenli ve sürdürülebilir hale getiriyoruz.",
+    server:"İşletmenizin veri altyapısını güçlü, güvenli ve sürdürülebilir hale getiriyoruz. Sunucu ve storage sistemleri ile verilerinizi merkezi olarak yönetebilir, yüksek performans ve kesintisiz erişim sağlayabilirsiniz. Kurumsal BT çözümlerimiz sayesinde veri kaybı riskini minimize eder, iş sürekliliğinizi garanti altına alırız.",
+  
+    security:"İşletmenizin dijital varlıklarını siber tehditlere karşı koruyan gelişmiş güvenlik çözümleri sunuyoruz. Firewall sistemleri ve çok katmanlı güvenlik yaklaşımlarımız ile ağınızı, verilerinizi ve kullanıcılarınızı sürekli koruma altında tutuyoruz. Proaktif izleme ve analiz teknolojileri sayesinde olası saldırıları önceden tespit eder, kesintisiz ve güvenli bir bilişim altyapısı sağlarız.",
+    soc:"İşletmenizin tüm dijital varlıklarını 7/24 izleyerek olası tehditleri önceden tespit ediyor ve anında müdahale ediyoruz. Gelişmiş güvenlik analizleri ve sürekli izleme ile veri güvenliğinizi maksimum seviyede tutuyor, sistemlerinizin kesintisiz çalışmasını sağlıyoruz.",
+    project:"İhtiyaçlarınızı analiz ederek tüm bilişim ve güvenlik projelerinizi planlıyor, uçtan uca yönetiyoruz. Doğru zamanlama, doğru teknoloji ve profesyonel ekip ile projelerinizi sorunsuz ve zamanında hayata geçiriyoruz.",
+    license:"İşletmenizin ihtiyaç duyduğu tüm yazılım lisanslarını doğru, yasal ve sürdürülebilir şekilde sağlıyoruz. Orijinal lisanslama çözümleri ile sistemlerinizi güvenli, güncel ve kesintisiz kullanmanızı sağlıyoruz. Uzman ekibimiz ile lisans maliyetlerinizi optimize eder, işletmenize en uygun çözümleri sunarız.",
+    maintenance:"İşletmenizin bilişim ve güvenlik sistemlerini sürekli izliyor, bakımını yapıyor ve kesintisiz çalışmasını sağlıyoruz. Uzman ekibimiz ile olası arızalara anında müdahale ederek iş sürekliliğinizi garanti altına alıyoruz. Danışmanlık hizmetlerimiz ile mevcut altyapınızı analiz eder, en doğru ve verimli teknoloji çözümlerini sunarız.",
+    b2b:"İşletmelere özel bilişim ve teknoloji ürünlerini hızlı, güvenilir ve uygun maliyetlerle tedarik ediyoruz. Kurumsal ihtiyaçlarınıza uygun donanım ve yazılım çözümlerini tek noktadan sağlayarak süreçlerinizi kolaylaştırıyoruz. Geniş ürün yelpazemiz ve güçlü tedarik ağımız ile projelerinize en doğru teknolojiyi sunuyoruz.",
+    cctv:"İşletmenizin güvenliğini en üst seviyeye taşıyan profesyonel video gözetim çözümleri sunuyoruz. Yüksek çözünürlüklü kamera sistemleri ve akıllı video yönetim yazılımları ile tüm alanlarınızı anlık ve kayıtlı olarak kontrol altında tutabilirsiniz. Gelişmiş analiz teknolojileri sayesinde olası riskleri önceden tespit eder, güvenliğinizi proaktif şekilde yönetiriz."};
+  const images = {
+    altyapi:"https://img.icons8.com/fluency/96/server.png",
+    network:"https://img.icons8.com/fluency/96/network.png",
+    server:"https://img.icons8.com/fluency/96/database.png",
+    security:"https://img.icons8.com/fluency/96/lock.png",
+    soc:"https://img.icons8.com/fluency/96/security-checked.png",
+    project:"https://img.icons8.com/fluency/96/project.png",
+    license:"https://img.icons8.com/fluency/96/document.png",
+    maintenance:"https://img.icons8.com/fluency/96/maintenance.png",
+    b2b:"https://img.icons8.com/fluency/96/business.png",
+    cctv:"https://img.icons8.com/fluency/96/video-call.png"
+  };
+  const modal = document.getElementById("serviceModal");
+  const title = document.getElementById("modalTitle");
+  const content = document.getElementById("modalContent");
+  const image = document.getElementById("modalImage");
+  const close = document.querySelector(".close");
+  cards.forEach((card, index)=>{
+    card.addEventListener("click", function(){
+      if(!types[index]) return;
+      const type = types[index];
+      title.innerText = card.innerText;
+      content.innerText = data[type];
+      image.src = images[type];
+      modal.classList.add("active");
+setTimeout(()=>{
+  modal.querySelector(".modal-box").style.transform = "translateY(0) scale(1)";
+},50);
+    });
+  });
+  close.onclick = ()=> modal.classList.remove("active");
+  modal.onclick = (e)=>{ if(e.target === modal){ modal.classList.remove("active"); } };
+});
+</script><script defer>
+let currentSlide = 0;
+let slides = [];
+document.addEventListener("DOMContentLoaded", function(){
+  slides = document.querySelectorAll('.slider .slide');
+  function showSlide(index){
+    slides.forEach((s,i)=>{
+      s.style.opacity = i === index ? "1" : "0";
+    });
+  }
+  function nextSlide(){
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+  function prevSlide(){
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+  window.nextSlide = nextSlide;
+  window.prevSlide = prevSlide;
+  showSlide(0);
+  setInterval(nextSlide, 2500);
+});
+</script><script defer>
+// PARTICLES
+const canvas = document.createElement("canvas");
+canvas.id="bg-canvas";
+document.body.appendChild(canvas);
+const ctx = canvas.getContext("2d");
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+let particles = Array.from({length:40},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  vx:(Math.random()-.5)*0.5,
+  vy:(Math.random()-.5)*0.5
+}));
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00E0FF";
+  particles.forEach(p=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width) p.vx*=-1;
+    if(p.y<0||p.y>canvas.height) p.vy*=-1;
+    ctx.fillRect(p.x,p.y,2,2);
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+// MOUSE LIGHT
+const light = document.createElement("div");
+light.id="mouse-light";
+document.body.appendChild(light);
+document.addEventListener("mousemove",(e)=>{
+  light.style.left = e.clientX+"px";
+  light.style.top = e.clientY+"px";
+});
+</script><script defer>
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll(".card, section h2");
+window.addEventListener("scroll", ()=>{
+  revealEls.forEach(el=>{
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add("active","reveal");
+    }
+  });
+});
+</script><script defer>
+window.addEventListener("load", ()=>{
+  const loader = document.getElementById("loader");
+  setTimeout(()=>{
+    loader.style.opacity="0";
+    loader.style.transition="0.5s";
+    setTimeout(()=> loader.remove(), 500);
+  },1200);
+});
+</script><script defer>
+// PARTICLE EXPLODE EFFECT
+const canvas = document.getElementById("explode-canvas");
+const ctx = canvas.getContext("2d");
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+let particles = [];
+function createParticles(){
+  const text = "ARMING TEKNOLOJI";
+  for(let i=0;i<120;i++){
+    particles.push({
+      x: canvas.width/2,
+      y: canvas.height/2,
+      vx:(Math.random()-0.5)*4,
+      vy:(Math.random()-0.5)*4,
+      size:Math.random()*2+1
+    });
+  }
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00E0FF";
+  particles.forEach(p=>{
+    p.x += p.vx;
+    p.y += p.vy;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+  });
+  requestAnimationFrame(drawParticles);
+}
+createParticles();
+drawParticles();
+// BOOT SCREEN TEXT
+const boot = document.createElement("div");
+boot.innerHTML = "Initializing system...<br>Loading modules...<br>Starting Arming Teknoloji...";
+boot.style.position="absolute";
+boot.style.top="60%";
+boot.style.left="50%";
+boot.style.transform="translateX(-50%)";
+boot.style.color="#00E0FF";
+boot.style.fontSize="14px";
+boot.style.opacity="0.7";
+document.getElementById("loader").appendChild(boot);
+</script><script defer>
+// TERMINAL TYPE EFFECT
+const terminal = document.getElementById("terminal");
+const lines = [
+  "booting system...",
+  "loading security modules...",
+  "initializing network...",
+  "arming teknoloji ready"
+];
+let lineIndex = 0;
+let charIndex = 0;
+function typeLine(){
+  if(lineIndex >= lines.length) return;
+  if(charIndex < lines[lineIndex].length){
+    terminal.innerHTML += lines[lineIndex].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeLine, 30);
+  } else {
+    terminal.innerHTML += "<br>";
+    lineIndex++;
+    charIndex = 0;
+    setTimeout(typeLine, 300);
+  }
+}
+typeLine();
+// PARTICLES RETURN (REASSEMBLE)
+setTimeout(()=>{
+  particles.forEach(p=>{
+    p.vx *= -0.5;
+    p.vy *= -0.5;
+  });
+},1500);
+</script><script defer>
+// SWIPE SLIDER
+let startX = 0;
+document.querySelector(".slider").addEventListener("touchstart", e=>{
+  startX = e.touches[0].clientX;
+});
+document.querySelector(".slider").addEventListener("touchend", e=>{
+  let endX = e.changedTouches[0].clientX;
+  if(startX - endX > 50){
+    nextSlide();
+  }else if(endX - startX > 50){
+    prevSlide();
+  }
+});
+</script><script defer>
+// HEADER SCROLL EFFECT
+window.addEventListener("scroll", ()=>{
+  const header = document.querySelector("header");
+  if(window.scrollY > 50){
+    header.classList.add("scrolled");
+  }else{
+    header.classList.remove("scrolled");
+  }
+});
+// HAMBURGER ANIMATION
+// SWIPE MOMENTUM
+let startX=0, startTime=0;
+const slider = document.querySelector(".slider");
+slider.addEventListener("touchstart", e=>{
+  startX = e.touches[0].clientX;
+  startTime = Date.now();
+});
+slider.addEventListener("touchend", e=>{
+  let endX = e.changedTouches[0].clientX;
+  let diff = startX - endX;
+  let time = Date.now() - startTime;
+  let velocity = Math.abs(diff/time);
+  if(diff > 50 || velocity > 0.5){
+    nextSlide();
+  }else if(diff < -50 || velocity > 0.5){
+    prevSlide();
+  }
+});
+</script><script defer>
+// PAGE LOAD FADE
+window.addEventListener("load", ()=>{
+  document.body.classList.add("loaded");
+});
+// REGISTER SERVICE WORKER
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script><script defer>
+// MENU LINK CLICK CLOSE
+});
+</script><script defer>
+// OVERLAY CONTROL
+// CLICK OVERLAY CLOSE
+document.getElementById("menuOverlay").addEventListener("click", ()=>{
+  document.getElementById("navMenu").classList.remove("open");
+  document.querySelector(".hamburger").classList.remove("active");
+  document.getElementById("menuOverlay").classList.remove("active");
+});
+</script><script defer>
+function toggleMenu(){
+  const nav = document.getElementById("navMenu");
+  const burger = document.querySelector(".hamburger");
+  const overlay = document.getElementById("menuOverlay");
+  nav.classList.toggle("open");
+  burger.classList.toggle("active");
+  overlay.classList.toggle("active");
+}
+document.getElementById("menuOverlay").addEventListener("click", ()=>{
+  document.getElementById("navMenu").classList.remove("open");
+  document.querySelector(".hamburger").classList.remove("active");
+  document.getElementById("menuOverlay").classList.remove("active");
+});
+</script><script defer>
+// MENU LINK CLICK CLOSE + OVERLAY FIX
+document.querySelectorAll("#navMenu a").forEach(link=>{
+  link.addEventListener("click", ()=>{
+    const nav = document.getElementById("navMenu");
+    const burger = document.querySelector(".hamburger");
+    const overlay = document.getElementById("menuOverlay");
+    nav.classList.remove("open");
+    burger.classList.remove("active");
+    overlay.classList.remove("active");
+  });
+});
+</script><script defer>
+// BODY LOAD FIX
+window.addEventListener("load", ()=>{
+  document.body.classList.add("loaded");
+});
+// LAZY SLIDER PRELOAD
+window.addEventListener("load", ()=>{
+  document.querySelectorAll(".slide").forEach(slide=>{
+    const bg = slide.style.background;
+    if(bg){
+      const match = bg.match(/url\(['"]?(.*?)['"]?\)/);
+      if(match){
+        const img = new Image();
+        img.src = match[1];
+      }
+    }
+  });
+});
+// INTERSECTION OBSERVER
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+<script defer>
+// WHATSAPP
+  window.open(wa, "_blank");
+});
+</script>
+
+
+
+<script defer>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const form = document.querySelector("#telif form");
+
+  if(!form){
+    console.error("Form bulunamadı");
+    return;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = form.querySelector('[name="name"]').value;
+    const service = form.querySelector('[name="service"]').value;
+    const email = form.querySelector('[name="email"]').value;
+    const phone = form.querySelector('[name="phone"]').value;
+    const message = form.querySelector('[name="message"]').value;
+
+    fetch("https://YOUR-RAILWAY-URL/send-mail", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name, service, email, phone, message })
+    });
+
+    let text = `Yeni Teklif Talebi:%0A
+Ad: ${name}%0A
+Hizmet: ${service}%0A
+Email: ${email}%0A
+Telefon: ${phone}%0A
+Talep: ${message}`;
+
+    window.open("https://wa.me/905425799886?text=" + text, "_blank");
+
+  });
+
+});
+</script>
+
+
+<script defer>
+document.addEventListener("DOMContentLoaded", function(){
+  const tooltip = document.getElementById("waTooltip");
+  const textEl = document.getElementById("waText");
+  const text = "Merhaba 👋 teklif almak ister misiniz?";
+  let i = 0;
+
+  setTimeout(()=>{
+    tooltip.style.opacity = 1;
+    tooltip.style.transform = "translateY(0)";
+    textEl.innerHTML = "";
+    textEl.classList.add("typing");
+
+    const typing = setInterval(()=>{
+      textEl.innerHTML += text.charAt(i);
+      i++;
+      if(i >= text.length){
+        clearInterval(typing);
+        textEl.classList.remove("typing");
+      }
+    },40);
+  },2000);
+});
+</script>
+
+
+<div class="map-modal" id="mapModal" onclick="closeMap()">
+  <iframe src="https://www.google.com/maps?q=38.458861,27.245806&output=embed"></iframe>
+</div>
+
+<script defer>
+function openMap(){document.getElementById("mapModal").classList.add("active")}
+function closeMap(){document.getElementById("mapModal").classList.remove("active")}
+</script>
+
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>
+<script defer>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XXXX');
+</script>
+
+
+<script defer>
+document.addEventListener("DOMContentLoaded", function(){
+  const slides = document.querySelectorAll(".slide");
+  let index = 0;
+
+  function showSlide(i){
+    slides.forEach((s, idx)=>{
+      s.classList.remove("active");
+      if(idx === i){
+        s.classList.add("active");
+      }
+    });
+  }
+
+  if(slides.length){
+    showSlide(index);
+    setInterval(()=>{
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }, 4000);
+  }
+});
+</script>
+
+
+
+<style>
+
+
+/* WhatsApp CTA badge */
+a[href*="wa.me"]{
+  position:relative;
+}
+a[href*="wa.me"]::after{
+  content:"Teklif Al";
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  background:#00E0FF;
+  color:#000;
+  font-size:10px;
+  padding:4px 6px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+</style>
+
+
+<script defer>
+document.addEventListener("DOMContentLoaded", function(){
+  document.querySelectorAll('a[href*="wa.me"]').forEach(btn=>{
+    btn.addEventListener("click", function(){
+      if(window.gtag){
+        gtag('event','whatsapp_click',{event_category:'engagement'});
+      }
+    });
+  });
+});
+</script>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const forms = document.querySelectorAll("#telif form");
+  forms.forEach(form=>{
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = form.querySelector('[name="name"]')?.value || "";
+      const email = form.querySelector('[name="email"]')?.value || "";
+      const message = form.querySelector('textarea')?.value || "";
+
+      let text = "Yeni Teklif Talebi:%0A";
+      text += "Ad: " + name + "%0A";
+      text += "Email: " + email + "%0A";
+      text += "Mesaj: " + message;
+
+      window.open("https://wa.me/905425799886?text=" + text, "_blank");
+    });
+  });
+});
+</script>
+
+
+
+
+<section style="padding:40px;text-align:center">
+
+<div 
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const forms = document.querySelectorAll("#telif form");
+  forms.forEach(form=>{
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = form.querySelector('[name="name"]')?.value || "";
+      const email = form.querySelector('[name="email"]')?.value || "";
+      const message = form.querySelector('textarea')?.value || "";
+
+      let text = "Yeni Teklif Talebi:%0A";
+      text += "Ad: " + name + "%0A";
+      text += "Email: " + email + "%0A";
+      text += "Mesaj: " + message;
+
+      window.open("https://wa.me/905425799886?text=" + text, "_blank");
+    });
+  });
+});
+</script>
+
+
+<script>
+window.onload = function(){
+
+const yorumlar = [
+"Hizmetten çok memnun kaldık, hızlı çözüm 👍",
+"Gerçekten profesyonel ekip, tavsiye ederim",
+"Sorunumuzu aynı gün çözdüler",
+"İşlerini çok düzgün yapıyorlar",
+"Fiyat/performans olarak çok iyi",
+"Teknik destekleri çok hızlı",
+"Güvenilir ve ilgili bir ekip",
+"Kurulum sorunsuz yapıldı, teşekkürler"
+];
+
+const secilen = [];
+while(secilen.length < 3){
+  const r = yorumlar[Math.floor(Math.random()*yorumlar.length)];
+  if(!secilen.includes(r)) secilen.push(r);
+}
+
+const container = document.getElementById("yorumAlani");
+
+container.innerHTML = secilen.map(y=>`
+<div style="
+background:#111;
+padding:15px;
+border-radius:10px;
+max-width:260px; width:auto; display:inline-block;
+text-align:center;
+">${y}</div>
+`).join("");
+
+};
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const forms = document.querySelectorAll("#telif form");
+  forms.forEach(form=>{
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = form.querySelector('[name="name"]')?.value || "";
+      const email = form.querySelector('[name="email"]')?.value || "";
+      const message = form.querySelector('textarea')?.value || "";
+
+      let text = "Yeni Teklif Talebi:%0A";
+      text += "Ad: " + name + "%0A";
+      text += "Email: " + email + "%0A";
+      text += "Mesaj: " + message;
+
+      window.open("https://wa.me/905425799886?text=" + text, "_blank");
+    });
+  });
+});
+</script>
+
+
+
+<section style="padding:40px;text-align:center">
+<h2>Müşteri Yorumları</h2>
+<div id="yorumAlani" style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;"></div>
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const forms = document.querySelectorAll("#telif form");
+  forms.forEach(form=>{
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = form.querySelector('[name="name"]')?.value || "";
+      const email = form.querySelector('[name="email"]')?.value || "";
+      const message = form.querySelector('textarea')?.value || "";
+
+      let text = "Yeni Teklif Talebi:%0A";
+      text += "Ad: " + name + "%0A";
+      text += "Email: " + email + "%0A";
+      text += "Mesaj: " + message;
+
+      window.open("https://wa.me/905425799886?text=" + text, "_blank");
+    });
+  });
+});
+</script>
+
+
+
+<script>
+window.addEventListener("scroll", () => {
+  const sections = document.querySelectorAll("section");
+  const links = document.querySelectorAll(".menu-link");
+
+  let current = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+</script>
+
+<style>
+.menu-link.active {
+  color:#00E0FF;
+  font-weight:600;
+}
+</style>
+
+
+<script>
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".menu-link");
+
+function setActiveMenu() {
+  let scrollY = window.pageYOffset;
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    const sectionHeight = section.offsetHeight;
+    const sectionId = section.getAttribute("id");
+
+    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + sectionId) {
+          link.classList.add("active");
+        }
+      });
+    }
+  });
+
+  if (scrollY < 100) {
+    navLinks.forEach(link => link.classList.remove("active"));
+    const home = document.querySelector('.menu-link[href="#"]');
+    if(home) home.classList.add("active");
+  }
+}
+
+window.addEventListener("scroll", setActiveMenu);
+window.addEventListener("load", setActiveMenu);
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const forms = document.querySelectorAll("#telif form");
+  forms.forEach(form=>{
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = form.querySelector('[name="name"]')?.value || "";
+      const email = form.querySelector('[name="email"]')?.value || "";
+      const message = form.querySelector('textarea')?.value || "";
+
+      let text = "Yeni Teklif Talebi:%0A";
+      text += "Ad: " + name + "%0A";
+      text += "Email: " + email + "%0A";
+      text += "Mesaj: " + message;
+
+      window.open("https://wa.me/905425799886?text=" + text, "_blank");
+    });
+  });
+});
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const contactForms = document.querySelectorAll("#contact form");
+  contactForms.forEach(form=>{
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = form.querySelector('[name="name"]')?.value || "";
+      const email = form.querySelector('[name="email"]')?.value || "";
+      const message = form.querySelector('textarea')?.value || "";
+
+      let body = "İletişim Formu:%0A";
+      body += "Ad: " + name + "%0A";
+      body += "Email: " + email + "%0A";
+      body += "Mesaj: " + message;
+
+      window.location.href = "mailto:heryernet@gmail.com?subject=İletişim Formu&body=" + body;
+    });
+  });
+});
+</script>
+
+
+<div id="successModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.3s;z-index:99999;">
+  <div style="background:#0b0f17;padding:30px 40px;border-radius:16px;text-align:center;transform:scale(.8);transition:.3s;">
+    <h2 style="color:#00E0FF;margin-bottom:10px;">✔ Başarılı</h2>
+    <p style="color:#ccc;">Talebiniz gönderildi. En kısa sürede dönüş yapacağız.</p>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const form = document.querySelector("#contact form");
+  const modal = document.getElementById("successModal");
+
+  if(form){
+    form.addEventListener("submit", function(){
+      setTimeout(()=>{
+        modal.style.opacity = "1";
+        modal.style.pointerEvents = "auto";
+        modal.querySelector("div").style.transform = "scale(1)";
+
+        // Google Analytics event
+        if(typeof gtag === "function"){
+          gtag('event', 'form_submit', {
+            event_category: 'Contact',
+            event_label: 'İletişim Formu'
+          });
+        }
+
+        // Facebook Pixel
+        if(typeof fbq === "function"){
+          fbq('track', 'Lead');
+        }
+
+        // close after 3s
+        setTimeout(()=>{
+          modal.style.opacity = "0";
+          modal.style.pointerEvents = "none";
+        },3000);
+
+      }, 800);
+    });
+  }
+});
+</script>
+
+
+<script>
+// ===== SLIDER PRO FIX =====
+let slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+let autoSlide;
+
+function showSlide(index){
+  slides.forEach((slide,i)=>{
+    slide.classList.remove("active");
+    slide.style.opacity = "0";
+  });
+
+  if(slides[index]){
+    slides[index].classList.add("active");
+    slides[index].style.opacity = "1";
+  }
+}
+
+function nextSlide(){
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+function prevSlide(){
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  showSlide(currentSlide);
+}
+
+function startAuto(){
+  autoSlide = setInterval(nextSlide, 4000);
+}
+
+function stopAuto(){
+  clearInterval(autoSlide);
+}
+
+window.addEventListener("load", ()=>{
+  slides = document.querySelectorAll(".slide");
+  showSlide(0);
+  startAuto();
+});
+
+const slider = document.querySelector(".slider");
+if(slider){
+  slider.addEventListener("mouseenter", stopAuto);
+  slider.addEventListener("mouseleave", startAuto);
+
+  let startX = 0;
+  let endX = 0;
+
+  slider.addEventListener("touchstart", e=>{
+    startX = e.touches[0].clientX;
+  });
+
+  slider.addEventListener("touchend", e=>{
+    endX = e.changedTouches[0].clientX;
+
+    if(startX - endX > 50){
+      nextSlide();
+    }
+    if(endX - startX > 50){
+      prevSlide();
+    }
+  });
+}
+</script>
+
+</body></html>
